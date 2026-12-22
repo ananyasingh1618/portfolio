@@ -113,7 +113,7 @@ export interface Project {
   accent: string
   poster: { src: string; alt: string; width: number; height: number }
   video: { src: string; duration: string; caption: string }
-  links: { github: string; caseStudy: string }
+  links: { github: string; live: string; caseStudy?: string }
   stack: string[]
   /** Labels of the metrics surfaced above the fold. */
   glance: string[]

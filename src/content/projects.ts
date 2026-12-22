@@ -5,9 +5,8 @@ import type { Project } from './types'
  * documentation) and marked accordingly. Where an older figure and a current one
  * disagree, the current one is used. Nothing here is estimated.
  *
- * No "Live Demo" link exists on purpose: both projects run locally in Docker
- * Compose and were only ever exposed through temporary Cloudflare Quick Tunnel
- * URLs, which change on every start and are not permanent.
+ * Each project now has a permanent live site on Vercel. Metrics are copied from each
+ * project's own repository and test runs; nothing is estimated.
  */
 const base = import.meta.env.BASE_URL
 
@@ -30,6 +29,7 @@ export const projects: Project[] = [
     video: { src: `${base}media/voxmind-demo.mp4`, duration: '1:41', caption: 'VoxMind demo recording, about 100 seconds' },
     links: {
       github: 'https://github.com/ananyasingh1618/VoxMind',
+      live: 'https://voxmind-six.vercel.app',
       caseStudy: `${base}case-studies/VOXMIND_CASE_STUDY.pdf`,
     },
     stack: ['FastAPI', 'React', 'PostgreSQL + pgvector', 'Celery + Redis', 'faster-whisper', 'Docker Compose'],
@@ -78,7 +78,7 @@ export const projects: Project[] = [
         { group: 'AI / ML', items: [{ name: 'faster-whisper (tiny, int8, CPU)', why: 'Speech-to-text without an external service or credential.' }, { name: 'pyannote.audio 3.1', why: 'Speaker diarization, gated on Hugging Face.' }, { name: 'Emotion classifier', why: 'Deployed model is ravdess-v1; emotion2vec+ is supported behind the same interface.' }, { name: 'all-MiniLM-L6-v2 + cross-encoder', why: 'Embeddings for semantic retrieval and a joint query-chunk reranker.' }, { name: 'OpenAI-compatible LLM client', why: 'Groq in the demo; an Anthropic provider is implemented and unit-tested but was not exercised live.' }, { name: 'facebook/mms-tts-eng', why: 'Local text-to-speech so the voice loop needs no external speech service.' }] },
         { group: 'Infrastructure', items: [{ name: 'Docker Compose + Caddy', why: 'Six services on a private network; only Caddy publishes a port, bound to 127.0.0.1.' }] },
         { group: 'Testing', items: [{ name: 'pytest, Vitest, ruff, mypy, oxlint', why: 'Backend tests run against real Postgres.' }, { name: 'GitHub Actions CI', why: 'Five runs across three pushed passes, all successful.' }] },
-        { group: 'Deployment', items: [{ name: 'Local containers, optional Cloudflare Quick Tunnel', why: 'Costs nothing to run. The tunnel URL is temporary, so VoxMind is a demo hosted from a laptop, not an always-on service.' }] },
+        { group: 'Deployment', items: [{ name: 'Docker locally, free hosted version on Vercel', why: 'The full stack runs in Docker. A cloud mode on Vercel and Neon swaps the local models for free Groq and Gemini APIs: text-based emotion, no speaker diarization, small uploads.' }] },
       ],
       architecture: {
         layers: [
@@ -140,6 +140,7 @@ export const projects: Project[] = [
     video: { src: `${base}media/devforge-demo.mp4`, duration: '2:50', caption: 'DevForge demo recording, 2 minutes 50 seconds' },
     links: {
       github: 'https://github.com/ananyasingh1618/DevForge',
+      live: 'https://devforge-navy.vercel.app',
       caseStudy: `${base}case-studies/DEVFORGE_CASE_STUDY.pdf`,
     },
     stack: ['React 19', 'Node + Express 5', 'PostgreSQL 16', 'FastAPI', 'tree-sitter', 'Docker Compose'],
@@ -188,7 +189,7 @@ export const projects: Project[] = [
         { group: 'AI / ML', items: [{ name: 'Gemini (preferred) or Claude', why: 'A free tier lowers the barrier to run it; both sit behind one structured-output layer.' }, { name: 'Voyage voyage-code-3', why: 'Code embeddings, reused per commit.' }, { name: 'tree-sitter', why: 'Symbol extraction for Python, TypeScript and JavaScript.' }] },
         { group: 'Infrastructure', items: [{ name: 'Docker Compose + Caddy', why: 'A same-origin proxy avoids cross-site cookies and reduces CORS surface.' }, { name: 'bcrypt, AES-256-GCM, helmet, express-rate-limit', why: 'Passwords, token encryption at rest, headers and throttling. Sessions are opaque, hashed and revocable.' }] },
         { group: 'Testing', items: [{ name: 'Vitest, Testing Library, pytest, Playwright', why: 'Unit, component, service and browser checks, plus an offline deterministic evaluation harness.' }] },
-        { group: 'Deployment', items: [{ name: 'Local production-style stack, optional Cloudflare Quick Tunnel', why: 'Reachable for a demo without paid hosting. The tunnel URL is temporary and is not published.' }] },
+        { group: 'Deployment', items: [{ name: 'Local production-style stack, hosted on Vercel', why: 'The same app runs on Vercel for a permanent public demo. The Docker Compose stack remains the full production-style setup.' }] },
       ],
       architecture: {
         layers: [
@@ -227,6 +228,200 @@ export const projects: Project[] = [
         { value: 67, suffix: '/67', label: 'Smoke and exposure checks', result: '67 of 67 checks passed against the local stack and its temporary public tunnel.', demonstrates: 'Isolation, traversal evasions, CORS and secret leakage were probed on a running deployment.' },
       ],
       metricsNote: 'From the DevForge case study, verified against repository commit cb6efe8 on 2026-09-20. The evaluation is offline and deterministic: a fixture benchmark, not proof of correctness on arbitrary code.',
+    },
+  },
+  {
+    id: 'airbnb-clone',
+    number: '03',
+    name: 'Airbnb Clone',
+    kicker: 'Full-stack · Booking integrity · Next.js + FastAPI',
+    tagline: ['A stays marketplace where a double booking is ', { em: 'impossible by construction' }, '.'],
+    summary:
+      'An educational clone of the Airbnb stays experience: search and filter, pick dates, book with a simulated payment, manage trips, and switch to host mode to create and manage listings. Independent project, not affiliated with Airbnb.',
+    accent: '#e8b4b8',
+    poster: {
+      src: `${base}media/airbnb-poster.webp`,
+      alt: 'Airbnb Clone search results for homes in Paris showing a listing card with photo, rating and nightly price.',
+      width: 1280,
+      height: 720,
+    },
+    video: { src: `${base}media/airbnb-demo.mp4`, duration: '0:41', caption: 'Airbnb Clone walkthrough with voiceover, 41 seconds' },
+    links: {
+      github: 'https://github.com/ananyasingh1618/airbnb-experience',
+      live: 'https://airbnb-experience-psi.vercel.app',
+    },
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'FastAPI', 'SQLAlchemy', 'SQLite'],
+    glance: ['Backend tests', 'Seeded listings', 'Booking safeguards'],
+    overview: {
+      about: {
+        what:
+          'A clone of the Airbnb stays experience. Guests search by destination, dates, guests, price, property type and amenities, open a listing with a gallery, calendar, reviews and map, book through a checkout with a simulated payment, and manage upcoming, past and cancelled trips. Hosts get a dashboard to create, edit and delete listings and see reservations.',
+        problem:
+          'A booking flow looks easy until two people want the same dates. A convincing clone has to get the hard parts right: availability, pricing the client cannot tamper with, and ownership rules on the server.',
+        audience:
+          'A coursework and portfolio project for showing full-stack engineering: a typed React front end, a validated REST API and a relational model with real integrity rules.',
+        why:
+          'It is labelled as independent and educational throughout the interface: listings, hosts and reviews are fictional, nothing is charged, and photos come from Unsplash.',
+      },
+      features: [
+        { title: 'Search and filters in the URL', text: 'Destination, dates, guests, price range, property type, amenities, category and saved-only, with all state held in the URL so results are shareable and survive a refresh. Searching with dates hides listings that are already booked.' },
+        { title: 'Rich listing page', text: 'A five-photo gallery with a full viewer, host details, capacity, amenities, an availability calendar with booked nights struck through, reviews, a map and a sticky booking card.' },
+        { title: 'Booking and My Trips', text: 'Date range and guests produce a server-calculated price, then checkout, a confirmation reference and a trips page with upcoming, past and cancelled stays and cancellation.' },
+        { title: 'Host mode', text: 'A dashboard of owned listings and a reservations table, with create, edit and delete. Deleting a listing that has booking history is blocked with an explanation, and ownership is enforced on the backend.' },
+        { title: 'Favourites that roll back', text: 'An optimistic heart toggle saved per demo user, synced across every card and detail page, and reverted if the request fails.' },
+        { title: 'Responsive and accessible', text: 'A four-to-one column grid, a mobile search sheet and booking bar, native dialogs, visible focus rings, labelled controls, live-region toasts and reduced-motion support.' },
+      ],
+      challenges: [
+        { title: 'Two guests, same dates', challenge: 'Two requests for overlapping dates can both pass an availability check before either is saved.', solution: 'The booking endpoint uses a dedicated engine whose transactions begin with BEGIN IMMEDIATE, taking SQLite’s write lock before the availability re-check and the insert, so the second request gets a 409. A BEFORE INSERT trigger rejects overlaps at the database level as a second line of defence, and a concurrent-booking test covers it.' },
+        { title: 'Back-to-back stays', challenge: 'A stay should be able to start on another guest’s check-out day, but a naive overlap check blocks it.', solution: 'Stays are treated as half-open intervals: two conflict only if the existing check-in is before the requested check-out and the existing check-out is after the requested check-in. Tests cover tail, head, inside and surrounding overlaps and the adjacent case.' },
+        { title: 'Prices the client cannot change', challenge: 'A booking price computed in the browser can be edited by anyone.', solution: 'The backend ignores any client price. Nightly total, a 10% service fee rounded half-up to the cent and the cleaning fee are computed server-side, stored on the booking, and shown by the front end exactly as returned. Money is held as integer cents.' },
+        { title: 'Retries and double clicks', challenge: 'A repeated submit could create duplicate reservations.', solution: 'An identical confirmed booking by the same guest returns the existing record instead of a new one, and the checkout button disables while submitting.' },
+        { title: 'Roles without real authentication', challenge: 'Real sign-in was out of scope, but guests and hosts still need different permissions.', solution: 'The account menu switches the active demo user, sent as a header. The server checks the user exists and enforces roles and ownership. The limits are written down plainly: this is not authentication and gives no production security.' },
+      ],
+    },
+    technical: {
+      implementation: [
+        { title: 'Integrity in the database, not just the app', text: 'Foreign keys from bookings to listings and users are RESTRICT, so history is never silently destroyed. Cancelling flips a status instead of deleting, and only confirmed bookings block dates.' },
+        { title: 'Validation on every booking', text: 'The server checks that the listing exists, the caller is not the owner, check-in is not in the past, check-out is after check-in, the stay is at most 90 nights and guests fit capacity.' },
+        { title: 'One error shape', text: 'Structured error responses with a code, message and field, across 401, 403, 404, 409 and 422, so the front end can show precise messages.' },
+        { title: 'URL as the source of truth', text: 'Search state is converted to and from the URL by one helper, which keeps the filters shareable and removes a class of stale-state bugs.' },
+        { title: 'Idempotent seed', text: 'A seed script creates and fills 20 listings with hosts, reviews and bookings relative to the day it first ran, and can be reset.' },
+      ],
+      choices: [
+        { group: 'Frontend', items: [{ name: 'Next.js 16 (App Router), React 19, TypeScript', why: 'Routes for listings, checkout, confirmation, trips and host pages.' }, { name: 'Tailwind CSS 4, Leaflet', why: 'Styling, and maps on OpenStreetMap tiles.' }] },
+        { group: 'Backend', items: [{ name: 'FastAPI, Pydantic 2', why: 'A typed REST API with interactive OpenAPI docs at /docs.' }, { name: 'SQLAlchemy 2', why: 'Models, plus a dedicated write engine that opens transactions with BEGIN IMMEDIATE.' }] },
+        { group: 'Database', items: [{ name: 'SQLite', why: 'Simple and enough for a demo. The limits are stated: single process, and on Vercel the file lives in temporary storage and is re-seeded on a new instance.' }] },
+        { group: 'Testing', items: [{ name: 'pytest', why: '18 tests on a throwaway database covering filters, overlaps, idempotency, cancellation, host rules and the trigger.' }, { name: 'Playwright smoke script', why: 'An optional browser run through search, booking, trips and host mode, desktop and mobile.' }] },
+        { group: 'Deployment', items: [{ name: 'Vercel, two projects', why: 'One for the Next.js front end and one for the FastAPI backend, wired by two environment variables.' }] },
+      ],
+      architecture: {
+        layers: [
+          { name: 'Client', nodes: [{ label: 'Next.js app', detail: 'Search, listing, checkout, trips and host screens. Sends the active demo user in a header.' }] },
+          { name: 'API', nodes: [{ label: 'FastAPI', detail: 'Listings, bookings, favourites, reviews and host routers with Pydantic validation and structured errors.' }] },
+          { name: 'Integrity', nodes: [
+            { label: 'Write engine', detail: 'Transactions start with BEGIN IMMEDIATE so overlapping bookings are serialised.' },
+            { label: 'Overlap trigger', detail: 'A BEFORE INSERT trigger aborts overlapping confirmed bookings at the database level.' },
+          ] },
+          { name: 'Data', nodes: [{ label: 'SQLite', detail: 'Users, listings, images, amenities, bookings, favourites and reviews. Money in integer cents.' }] },
+        ],
+        flowTitle: 'One booking request',
+        flow: [
+          { label: 'Select dates', detail: 'Dates and guests chosen on the listing page.' },
+          { label: 'Quote', detail: 'The server returns availability and the full price breakdown.' },
+          { label: 'Validate', detail: 'Owner, dates, nights and capacity checked.' },
+          { label: 'Lock', detail: 'BEGIN IMMEDIATE takes the write lock.' },
+          { label: 'Re-check', detail: 'Availability checked again inside the lock.' },
+          { label: 'Insert', detail: 'Booking saved, with the trigger as backstop.' },
+          { label: 'Confirm', detail: 'Reference returned and shown in My Trips.' },
+        ],
+        note: 'Components are exactly those in the project README. Hover or focus a node for its role.',
+      },
+      metrics: [
+        { value: 18, suffix: ' tests', label: 'Backend tests', result: '18 pytest tests on a throwaway database.', demonstrates: 'Covers seeding, combined filters, overlap rejection, adjacent stays, idempotent resubmits, cancellation, a concurrent-booking race, host rules and the database trigger.' },
+        { value: 20, label: 'Seeded listings', result: '20 fictional listings across two hosts, with a guest who has upcoming, past and cancelled trips.', demonstrates: 'Enough data to exercise search, filters, pagination and host mode in the live demo.' },
+        { value: 6, label: 'Booking safeguards', result: 'Overlap rule, server validation, serialised write lock, database trigger, server-side pricing and idempotency.', demonstrates: 'Booking correctness does not depend on one layer behaving.' },
+        { value: 10, label: 'Browse categories', result: 'Ten categories with sorting and pagination.', demonstrates: 'The explore page behaves like a real catalogue, with skeleton, empty and error states.' },
+      ],
+      metricsNote: 'Figures come from the project README and its test suite. Payments are simulated, sign-in is a demo header, and the hosted database resets on a new instance. It is a portfolio demo, not a production service.',
+    },
+  },
+  {
+    id: 'twinergy',
+    number: '04',
+    name: 'Twinergy',
+    kicker: 'Energy analytics · Wi-Fi occupancy · Web app',
+    tagline: ['Finds the hostel rooms that are empty while the lights and AC ', { em: 'stay on' }, '.'],
+    summary:
+      'A web app from the CoE | DSAI energy project at Thapar Institute. It estimates occupancy from Wi-Fi signal strength, shares the electricity bill across rooms to size the waste in units and rupees, and sends reminders to the students who can fix it.',
+    accent: '#a8d5c2',
+    poster: {
+      src: `${base}media/twinergy-poster.webp`,
+      alt: 'Twinergy administrator Savings page with hostel details and a drop area for the Wi-Fi occupancy file.',
+      width: 1280,
+      height: 720,
+    },
+    video: { src: `${base}media/twinergy-demo.mp4`, duration: '1:55', caption: 'Twinergy walkthrough with voiceover on sample data, 1 minute 55 seconds' },
+    links: {
+      github: 'https://github.com/ananyasingh1618/twinergy',
+      live: 'https://twinergy-three.vercel.app',
+    },
+    stack: ['JavaScript', 'Node.js', 'Python', 'PWA', 'Gmail API', 'Vercel'],
+    glance: ['Automated tests', 'Rooms modelled', 'Occupancy features'],
+    overview: {
+      about: {
+        what:
+          'Twinergy detects hostel rooms that are unoccupied while lights and air conditioning run. Occupancy comes from Wi-Fi access-point signal strength, the hostel electricity bill is shared out over the rooms, and the app reports the units and rupees wasted. Students see their own block and administrators get the whole hostel. It is an installable app that works on phones, tablets and desktop monitors.',
+        problem:
+          'The electricity bill covers whole blocks, not single rooms, so nobody can see which rooms waste energy or act on it. Wi-Fi signal data hints at presence, but only a model can turn it into occupancy.',
+        audience:
+          'Hostel administrators who publish results, and students who each see only their own block of eight rooms.',
+        why:
+          'It turns two data sources the institute already has into a visible, actionable number, and it says plainly that the figures are modelled because the bill is not metered per room. I built it with a team as part of our capstone project.',
+      },
+      features: [
+        { title: 'Wi-Fi occupancy model', text: 'RSSI is cleaned, smoothed and grouped into five or ten minute windows, 13 features are computed per window and a model exported to JSON scores each one. Python training and prediction scripts match the in-browser engine.' },
+        { title: 'Savings page', text: 'Add one Wi-Fi file and one electricity bill, press Process data, review the results, then publish to students. It opens with random sample data so the page is never empty.' },
+        { title: 'Block status labels', text: 'Each block is labelled Normal, Watch or Repeat offender from its daily units compared with its own median, with faulty dates removed first.' },
+        { title: 'Student and administrator views', text: 'Students see only their block: units used, wastage, potential savings at the bill’s price per unit, a daily and monthly chart and the block status. Administrators get Overview, Wi-Fi, Savings, Floors, Alerts and Reports.' },
+        { title: 'Reminder emails', text: 'On publish, the server mails students on the allowlist: a turn-off reminder for empty rooms in flagged blocks, and a thank-you with units saved per day for Normal blocks.' },
+        { title: 'Installable and offline', text: 'A service worker and web manifest make it installable, and pages already loaded keep working offline.' },
+      ],
+      challenges: [
+        { title: 'A bill that only knows blocks', challenge: 'Electricity is billed per block per day, not per room, so room-level waste cannot be measured directly.', solution: 'The bill is mapped onto occupancy by day and block, and the app states that on-screen figures are modelled from those two sources rather than measured per room.' },
+        { title: 'Faulty days that flag everyone', challenge: 'A fault or outage can push many blocks over their normal usage at once and falsely brand them offenders.', solution: 'A date on which more than 30% of all blocks are flagged counts as a fault date and is dropped from every block’s count before labelling. The rules and constants are written down and covered by 22 unit tests.' },
+        { title: 'Students must not see other rooms', challenge: 'Occupancy for other rooms is sensitive, and the front end holds all the analysis.', solution: 'Publishing sends the server only per-block daily figures, each block’s status and the latest room occupancy. Students are tied to a room from an allocation list, so they cannot pick or change it, and they never receive other rooms’ occupancy.' },
+        { title: 'Excel ruins dates', challenge: 'Excel turns a bare 2026-05-22 in a CSV into a number and shows ##### in a narrow column.', solution: 'Dates in exported files are written as text with the weekday, such as 22 May 2026 (Fri).' },
+        { title: 'Secure sign-in without a framework', challenge: 'The server uses only the Node standard library, so session and password safety had to be built carefully.', solution: 'Passwords are scrypt hashes, five wrong attempts lock an account for 15 minutes, and sessions are signed HttpOnly SameSite=Strict cookies that expire after idle time. Changing requests need a custom header and a matching origin, sign-in is rate limited and a strict Content-Security-Policy is set.' },
+      ],
+    },
+    technical: {
+      implementation: [
+        { title: 'No build step on the front end', text: 'Plain HTML, CSS and JavaScript with a service worker and web manifest. All analysis runs in the browser, and files are read on the device, not uploaded.' },
+        { title: 'Repeat-offender rules in one module', text: 'A single module holds the labelling logic and its constants: a 1.2 times median threshold, a 30-day window, fault-date removal, a flag count to label mapping and a separate over-20-units-per-room check.' },
+        { title: 'Two engines that must agree', text: 'The occupancy model runs in JavaScript in the browser and in Python for training and prediction, and a comparison test checks that the two engines agree.' },
+        { title: 'Dependency-free server', text: 'A small Node server holds accounts, sessions and published results, and sends mail through the Gmail API over HTTPS, so no SMTP is needed.' },
+        { title: 'Safe mail by default', text: 'Until mail settings exist, messages are only written to an outbox, and real mail goes only to addresses on an allowlist, so the invented student addresses are never mailed.' },
+      ],
+      choices: [
+        { group: 'Frontend', items: [{ name: 'HTML, CSS, JavaScript, PWA', why: 'No build step, installable, works offline for loaded pages, and analyses data entirely on the device.' }] },
+        { group: 'Backend', items: [{ name: 'Node.js 22, standard library only', why: 'Sign-in, sessions, published results and reminder mail, with nothing to install.' }] },
+        { group: 'AI / ML', items: [{ name: '13-feature occupancy model', why: 'Exported to JSON so the browser can score windows. Python scripts train and predict.' }] },
+        { group: 'Integrations', items: [{ name: 'Gmail API', why: 'Reminders and room reports over HTTPS.' }, { name: 'Google sign-in or institute password', why: 'Two ways in, with an allowlist of administrators and an allocation list for students.' }] },
+        { group: 'Testing', items: [{ name: 'Node test runner, Playwright', why: '76 unit tests across offenders, reminders, allocations, security, server, mail and savings, plus a browser script for desktop and phone.' }] },
+        { group: 'Deployment', items: [{ name: 'Vercel', why: 'Static files plus the API as a function, for a permanent public demo shown on sample data.' }] },
+      ],
+      architecture: {
+        layers: [
+          { name: 'Inputs', nodes: [{ label: 'Wi-Fi RSSI file + block bill', detail: 'CSV, Excel or PDF, read in the browser. Nothing is uploaded.' }] },
+          { name: 'Browser', nodes: [
+            { label: 'Occupancy engine', detail: 'Cleans, smooths and windows the signal, then scores 13 features per window with the exported model.' },
+            { label: 'Savings and labels', detail: 'Maps occupancy onto the bill by day and block, computes waste in units and rupees and applies the repeat-offender rules.' },
+          ] },
+          { name: 'Server', nodes: [{ label: 'Node API', detail: 'Accounts, sessions, published results, allowlisted reminder mail.' }] },
+          { name: 'Users', nodes: [
+            { label: 'Administrators', detail: 'Overview, Wi-Fi, Savings, Floors, Alerts and Reports.' },
+            { label: 'Students', detail: 'Their own block only, plus reminder emails.' },
+          ] },
+        ],
+        flowTitle: 'From signal to reminder',
+        flow: [
+          { label: 'Load files', detail: 'One Wi-Fi file and one bill.' },
+          { label: 'Clean', detail: 'Fill gaps, drop outliers, smooth.' },
+          { label: 'Score', detail: 'Occupancy per 5 or 10 minute window.' },
+          { label: 'Map to bill', detail: 'By day and block.' },
+          { label: 'Label', detail: 'Normal, Watch or Repeat offender.' },
+          { label: 'Publish', detail: 'Block figures sent to the server.' },
+          { label: 'Remind', detail: 'Allowlisted students emailed.' },
+        ],
+        note: 'Components are exactly those in the project README. Hover or focus a node for its role.',
+      },
+      metrics: [
+        { value: 76, suffix: '/76', label: 'Automated tests', result: '76 of 76 Node tests passed.', demonstrates: 'Covers the labelling rules, reminders, allocations, security, server, mail and savings maths. Run on the current repository.' },
+        { value: 464, label: 'Rooms modelled', result: '8 floors by 58 rooms in the demo hostel, wired in groups of eight.', demonstrates: 'The model and labels run at hostel scale. Shown on sample data in the live demo.' },
+        { value: 13, label: 'Occupancy features', result: '13 features per time window feed the occupancy model.', demonstrates: 'The model follows the original research notebook, with the same logic in JavaScript and Python.' },
+        { value: 7, label: 'Labelling rules', result: 'Seven written steps from daily median to a Normal, Watch or Repeat offender label.', demonstrates: 'The rules are explicit and tunable, with constants in one config.' },
+      ],
+      metricsNote: 'Figures come from the project README and a test run. The live demo runs on sample data and made-up student accounts. Room-level energy is modelled from the Wi-Fi signal and the block bill, not measured per room.',
     },
   },
 ]

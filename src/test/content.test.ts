@@ -77,17 +77,27 @@ describe('content integrity', () => {
 })
 
 describe('projects', () => {
-  const [vox, dev] = projects
+  const [vox, dev, bnb, twin] = projects
   const pub = (rel: string) => join(root, 'public', rel.replace(/^\//, ''))
 
-  it('lists VoxMind then DevForge with the exact GitHub links', () => {
-    expect(projects.map((p) => p.name)).toEqual(['VoxMind', 'DevForge'])
+  it('lists all four projects with the exact GitHub and live links', () => {
+    expect(projects.map((p) => p.name)).toEqual(['VoxMind', 'DevForge', 'Airbnb Clone', 'Twinergy'])
+    expect(vox.links.live).toBe('https://voxmind-six.vercel.app')
+    expect(dev.links.live).toBe('https://devforge-navy.vercel.app')
+    expect(bnb.links.live).toBe('https://airbnb-experience-psi.vercel.app')
+    expect(twin.links.live).toBe('https://twinergy-three.vercel.app')
+    expect(bnb.links.github).toBe('https://github.com/ananyasingh1618/airbnb-experience')
+    expect(twin.links.github).toBe('https://github.com/ananyasingh1618/twinergy')
     expect(vox.links.github).toBe('https://github.com/ananyasingh1618/VoxMind')
     expect(dev.links.github).toBe('https://github.com/ananyasingh1618/DevForge')
   })
 
-  it('has exactly Watch Demo, GitHub and Case Study, and no Live Demo link', () => {
-    for (const p of projects) expect(Object.keys(p.links).sort()).toEqual(['caseStudy', 'github'])
+  it('gives every project a GitHub and live link, and a case study only where one exists', () => {
+    for (const p of projects) {
+      expect(p.links.github).toMatch(/^https:\/\/github\.com\/ananyasingh1618\//)
+      expect(p.links.live).toMatch(/^https:\/\/[a-z0-9-]+\.vercel\.app$/)
+    }
+    expect(projects.filter((p) => p.links.caseStudy).map((p) => p.name)).toEqual(['VoxMind', 'DevForge'])
   })
 
   it('never links a temporary tunnel URL', () => {
@@ -97,7 +107,7 @@ describe('projects', () => {
 
   it('points at media and case-study files that exist', () => {
     for (const p of projects) {
-      for (const src of [p.video.src, p.poster.src, p.links.caseStudy]) {
+      for (const src of [p.video.src, p.poster.src, p.links.caseStudy].filter((x): x is string => Boolean(x))) {
         expect(existsSync(pub(src)), src).toBe(true)
       }
     }

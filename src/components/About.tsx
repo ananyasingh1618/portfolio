@@ -94,7 +94,7 @@ export function About() {
 
       <Reveal as="ul" className="stats" delay={80}>
         {[
-          { v: projects.length, l: 'Flagship AI projects' },
+          { v: projects.length, l: 'Deployed projects' },
           { v: certifications.length, l: 'Courses and certifications' },
           { v: education.university.coursework.length, l: 'Core CS and AI subjects' },
           { v: 2027, l: 'Graduating' },

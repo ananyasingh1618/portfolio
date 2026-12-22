@@ -87,12 +87,21 @@ function ProjectCase({ project: p }: { project: Project }) {
             </a>
           </li>
           <li>
-            <a className="btn" data-magnetic href={p.links.caseStudy} target="_blank" rel="noopener noreferrer">
-              Case Study
+            <a className="btn" data-magnetic href={p.links.live} target="_blank" rel="noopener noreferrer">
+              Live Site
               <ArrowIcon />
-              <span className="visually-hidden"> PDF for {p.name} (opens in a new tab)</span>
+              <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
             </a>
           </li>
+          {p.links.caseStudy && (
+            <li>
+              <a className="btn" data-magnetic href={p.links.caseStudy} target="_blank" rel="noopener noreferrer">
+                Case Study
+                <ArrowIcon />
+                <span className="visually-hidden"> PDF for {p.name} (opens in a new tab)</span>
+              </a>
+            </li>
+          )}
         </ul>
       </Reveal>
 
