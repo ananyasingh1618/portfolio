@@ -30,12 +30,13 @@ src/hooks/        ← scroll-reveal and active-section hooks
 public/           ← favicon, og.png, robots.txt
 ```
 
-## Adding projects later
+## Live site
 
-Projects are intentionally not published yet. When ready, add entries to
-`src/content/projects.ts` (shape: `Project` in `src/content/types.ts`). The
-Projects section swaps from the placeholder to a card grid automatically.
-Then update the test in `src/test/content.test.ts` that asserts the array is empty.
+https://ananyasingh-portfolio.vercel.app (deploys automatically from `main`).
+
+## Adding projects
+
+Add an entry to `src/content/projects.ts` (shape: `Project` in `src/content/types.ts`), put its video and poster in `public/media/`, and extend the projects test in `src/test/content.test.ts`. All four current projects (VoxMind, DevForge, Airbnb Clone, Twinergy) are listed there.
 
 ## Deploy
 
